@@ -1,12 +1,8 @@
 'use strict';
 
 const prefix = 'social-quest:' + self.registration.scope + ':';
-const cacheName = prefix + 'v4';
-const assets = [
-  './index.html', './style.css', './missions.js', './app.js', './manifest.webmanifest',
-  ...Array.from({length: 15}, (_, index) => './assets/character-' + (index + 1) + '.webp'),
-  './assets/adventure.webp', './assets/apple-touch-icon.png', './assets/icon-192.png', './assets/icon-512.png'
-];
+const cacheName = prefix + 'v5-embedded';
+const assets = ['./index.html'];
 const assetURLs = new Set(assets.map(path => new URL(path, self.registration.scope).href));
 const entryURL = new URL('./index.html', self.registration.scope).href;
 
