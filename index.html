@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123f3b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Social Quest • ค่อย ๆ สร้างมิตรภาพ</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon-192.png">
+<link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+<link rel="stylesheet" href="./style.css">
+<script defer src="./missions.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header class="top"><div class="shell top-inner"><div class="brand"><span class="logo" data-icon="sprout"></span><div><strong>Social Quest</strong><small>สมุดเดินทางแห่งมิตรภาพ</small></div></div><button class="round" id="settings-button" aria-label="ตั้งค่า" data-icon="settings"></button></div></header>
+<main class="shell">
+<p id="storage-error" class="notice" role="alert" hidden>บันทึกในเครื่องไม่ได้ กรุณาสำรองข้อมูลก่อนปิดแอป</p>
+<div id="home" class="view">
+  <div class="hero">
+    <div class="hero-copy"><div class="season"><span data-icon="sparkle"></span> 3 เดือน · 90 วัน</div><h1>ออกผจญภัย<br>สร้างมิตรภาพ</h1><p>ทำความรู้จักเพื่อนร่วมงาน<br>ทีละภารกิจ ในจังหวะของคุณ</p></div>
+    <img src="./assets/adventure.webp" alt="" width="720" height="480">
+  </div>
+  <div class="metrics">
+   <a class="metric character-link" href="#character"><span class="tile peach" data-icon="star"></span><div><small>ดูตัวละคร</small><strong id="level"></strong></div></a>
+   <article class="metric"><span class="tile sage" data-icon="bolt"></span><div><small>ประสบการณ์สะสม</small><strong id="xp"></strong></div></article>
+   <article class="metric"><span class="tile pink" data-icon="flag"></span><div><small>วันที่ทำครบ</small><strong id="finished"></strong></div></article>
+  </div>
+  <article class="card progress-card"><div class="between"><h2>ความคืบหน้าของฤดูกาล</h2><strong id="progress-text"></strong></div><progress id="progress" max="270" value="0" aria-label="ความคืบหน้าของฤดูกาล"></progress><small id="next-level"></small></article>
+  <section class="quest-section"><div class="between section-head"><div><div class="eyebrow"><span data-icon="sun"></span> กระดานรับเควส</div><h2 id="quest-heading">ภารกิจวันนี้</h2></div><button id="pause" class="soft"></button></div><div id="quest"></div></section>
+  <section id="character" class="card character" aria-labelledby="character-title" tabindex="-1">
+    <div class="character-portrait"><img id="character-image" src="./assets/character-1.webp" alt="" width="180" height="280"></div>
+    <div class="character-info">
+      <div class="eyebrow"><span data-icon="star"></span> ตัวละครของคุณ</div>
+      <h2 id="character-title"></h2>
+      <p id="character-gear"></p>
+      <ol class="character-ranks" aria-label="ระดับชุดนักผจญภัย">
+        
+      </ol>
+      <small id="character-next"></small>
+    </div>
+  </section>
+  <section class="card journal"><div class="eyebrow"><span data-icon="heart"></span> บันทึกส่วนตัว</div><h2>วันนี้รู้สึกอย่างไร?</h2><div id="energy" class="energy"></div><label for="note">บันทึกความรู้สึก</label><textarea id="note" placeholder="วันนี้มีอะไรที่อยากจดจำบ้าง?"></textarea><details class="journal-history"><summary>บันทึกวันก่อน</summary><div id="journal-history"></div></details></section>
+  <section class="card"><div class="between"><h2>สรุปรายสัปดาห์</h2><button class="soft" data-go="weekly">ดูสรุป</button></div><div id="week-mini"></div></section>
+</div>
+<section class="view" id="calendar" hidden><div class="page-title"><div class="eyebrow"><span data-icon="calendar"></span> ภารกิจ 90 วัน</div><h1>ปฏิทินภารกิจ</h1><p>เลือกวันเพื่อเปิดภารกิจและบันทึกประจำวัน</p></div><div class="card"><label class="calendar-filter" for="calendar-chapter">เลือกเดือนภารกิจ</label><select id="calendar-chapter"></select><div id="days"></div><div class="legend"><span>● ทำครบแล้ว</span><span>◐ เริ่มแล้ว</span><span>○ ยังไม่เริ่ม</span></div></div></section>
+<section class="view" id="friends" hidden><div class="page-title"><div class="eyebrow"><span data-icon="users"></span> สมุดทำความรู้จัก</div><h1>เพื่อนร่วมงาน</h1><p>ใช้ชื่อเล่นหรือนามสมมติได้ การบันทึกการทักหรือคำชวนไม่มีผลต่อ XP</p></div><form id="add-person" class="card add-form"><label for="person-name">ชื่อเล่นหรือนามสมมติ</label><div><input required maxlength="100" id="person-name" placeholder="เช่น พี่เมย์"><button class="primary">เพิ่มรายชื่อ</button></div></form><div id="people"></div></section>
+<section class="view" id="badges" hidden><div class="page-title"><div class="eyebrow"><span data-icon="award"></span> Achievement</div><h1>ความสำเร็จ</h1><p id="badge-total"></p></div><div id="awards" class="badge-grid"></div><details id="legacy-panel" class="card" hidden><summary>ความสำเร็จจากแอปรุ่นเดิม</summary><ul id="legacy-awards"></ul></details></section>
+<section class="view" id="weekly" hidden><div class="page-title"><div class="eyebrow"><span data-icon="chart"></span> สรุปความเปลี่ยนแปลง</div><h1>สรุปรายสัปดาห์</h1><p>เทียบวันจันทร์ถึงวันอาทิตย์ตามเวลาของเครื่อง</p></div><div class="card"><div class="between"><button id="prev-week" class="round" aria-label="สัปดาห์ก่อน" data-icon="left"></button><strong id="week-label"></strong><button id="next-week" class="round" aria-label="สัปดาห์ถัดไป" data-icon="right"></button></div><div id="week-report"></div></div></section>
+<section class="view" id="settings" hidden><div class="page-title"><div class="eyebrow"><span data-icon="settings"></span> ข้อมูลในเครื่อง</div><h1>ตั้งค่า</h1></div><section class="card"><h2>สำรองและกู้คืน</h2><p>ชื่อเพื่อนร่วมงานและบันทึกส่วนตัวเก็บในเครื่องนี้ ไฟล์สำรองมีข้อมูลเหล่านี้ด้วย</p><div class="actions"><button id="export" class="primary">ดาวน์โหลดไฟล์สำรอง</button><button id="import" class="soft">กู้คืนจากไฟล์</button><input type="file" id="backup-file" accept=".json,application/json" hidden></div></section><section class="card"><h2>ติดตั้งบน iPhone</h2><p>เปิดแอปใน Safari กดแชร์ แล้วเลือก “เพิ่มไปยังหน้าจอโฮม” จากนั้นเปิดแอปที่ติดตั้งขณะยังออนไลน์เพื่อเตรียมไฟล์สำหรับใช้งานออฟไลน์</p><p id="offline-state" role="status">กำลังตรวจสอบการใช้งานออฟไลน์</p></section><section class="card"><h2>ล้างข้อมูล</h2><p>ลบความคืบหน้า รายชื่อ และบันทึกออกจากแอปบนเครื่องนี้</p><button class="danger" id="reset">ล้างข้อมูลทั้งหมด</button></section></section>
+<footer class="foot"><span data-icon="sprout"></span> ทุกก้าวเล็ก ๆ มีความหมาย</footer>
+</main>
+<nav class="bottom" aria-label="เมนูหลัก"><div class="shell nav-inner">
+<button data-go="home" data-icon="home" aria-current="page">หน้าหลัก</button><button data-go="calendar" data-icon="calendar">ปฏิทิน</button><button data-go="friends" data-icon="users">เพื่อน</button><button data-go="badges" data-icon="award">ความสำเร็จ</button><button data-go="weekly" data-icon="chart">สรุป</button>
+</div></nav>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

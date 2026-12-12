@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "Social Quest • สมุดเดินทางแห่งมิตรภาพ",
+  "short_name": "Social Quest",
+  "lang": "th",
+  "description": "ภารกิจ 90 วัน ค่อย ๆ สร้างมิตรภาพในที่ทำงาน",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4dfb7",
+  "theme_color": "#123f3b",
+  "icons": [
+    {"src":"./assets/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"./assets/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+  ]
+}
